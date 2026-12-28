@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>After the Burn report</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}body{margin:0;background:#fff;color:#1d2020;font:17px/1.65 Overpass,Arial,sans-serif;overflow-x:clip}
+header{background:#2c2f2f;color:#fff;padding:clamp(36px,6vw,72px) max(5vw,16px)}header>*,main{max-width:820px;margin-inline:auto}h1{font-size:clamp(34px,5vw,50px);line-height:1.05;font-weight:800;margin-block:0 12px}header p{margin-block:4px 0}
+main{padding:24px max(5vw,16px) 72px;box-sizing:content-box}@media(max-width:900px){main{box-sizing:border-box}}h2{font-size:29px;line-height:1.15;font-weight:800;margin:44px 0 8px}img{display:block;width:100%;height:auto;margin:28px 0 8px}
+.fig{font-size:15px;color:#545a59;line-height:1.45;margin-top:0}.scroll{overflow-x:auto;margin:12px 0 24px}table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:8px 10px;border-bottom:1px solid #d9dad3;text-align:left;line-height:1.35}td p{margin:0}blockquote{margin:16px 0;padding:14px 20px;background:#f7f6d6;font-weight:600}blockquote p{margin:0}a{color:inherit;overflow-wrap:anywhere}
+</style></head><body><header><h1>After the Burn</h1><p>Assessing burn severity, land cover impacts, and structure damage from the 2020 Hennessey Fire</p><p>Nicole Liddicoat, Villanova University, May 10, 2026</p></header><main>
+<h2>Introduction</h2><p>The Hennessey Fire was one of the major fires within the 2020 LNU Lightning Complex in Northern California, burning across parts of Napa, Lake, Solano, Sonoma, and Yolo Counties. The fire affected a landscape made up largely of grassland, shrubland, woodland, and rural residential development, making it a useful case for studying both ecological burn patterns and damage to the built environment. This project uses Landsat 8 imagery, NLCD land cover data, and CAL FIRE structure damage records to examine where the fire burned most severely, which land cover types were most affected, and how structure loss was distributed across the fire area. By combining burn severity mapping with damage assessment data, the analysis considers the Hennessey Fire as both a landscape disturbance and a community hazard.</p>
+<h2>Literature Review</h2><p>
+Wildfire has long been part of California’s ecosystems, but recent fire seasons have shown how much the state’s fire conditions are changing. In many parts of California, fire is shaped by dry summers, seasonal drought, vegetation type, and wind. These factors have always influenced fire behavior, but climate change has made the background conditions more dangerous by increasing heat and drying vegetation. Warmer temperatures raise atmospheric demand for moisture, which leaves fuels drier and more flammable for longer periods of the year. Abatzoglou and Williams (2016) found that human-caused warming has increased fuel aridity and contributed to larger burned areas across the western United States. Williams et al. (2019) also linked California’s increasing burned area to rising vapor pressure deficit, which reflects the drying power of the atmosphere.</p><p>These conditions were especially important during the 2020 fire season. In August 2020, a major lightning event ignited fires across Northern California, including the LNU Lightning Complex. The Hennessey Fire began near Lake Hennessey and spread through a mix of grasslands, shrublands, forests, agricultural land, and rural communities. Because the fire occurred late in the dry season, vegetation was already moisture-stressed and easily ignited. This matters for burn severity because different land cover types do not burn in the same way. Grasslands often burn quickly because fine fuels dry out easily, but they may not always produce the highest severity because they are consumed rapidly (Keeley &amp; Zedler, 2009). Shrublands, by contrast, can support more intense burning because they contain denser and more continuous fuels (Keeley &amp; Zedler, 2009; Keeley &amp; Syphard, 2019).</p><p>Remote sensing is commonly used to study wildfire impacts because it allows vegetation conditions to be compared before and after a fire across a large area. The Normalized Burn Ratio, or NBR, uses near-infrared and shortwave infrared reflectance to show vegetation health, moisture loss, and burned surfaces. The differenced Normalized Burn Ratio, or dNBR, measures the change between pre-fire and post-fire NBR values. Higher dNBR values generally indicate greater vegetation loss and higher burn severity. Key and Benson (2006) developed widely used dNBR thresholds for classifying burn severity, which makes the method useful for mapping fire effects across different parts of a burn perimeter.</p><p>The Hennessey Fire also reflects a larger wildfire issue in California, which is the growth of homes and infrastructure in fire-prone landscapes. Many structures in rural areas are located in or near the wildland-urban interface (WUI), where homes are close to grassland, shrubland, or forest vegetation. Radeloff et al. (2018) found that the wildland-urban interface is the fastest-growing land use type in the contiguous United States, increasing both wildfire exposure and the difficulty of fire management. This is important for the Hennessey Fire because structure losses can be high even when developed land appears limited in land cover data.</p>
+<h2>Methodology</h2><p>
+Landsat 8 Collection 2 Level-2 imagery was downloaded from USGS EarthExplorer to assess burn severity from the Hennessey Fire. Scenes were selected based on coverage of the fire area, with pre-fire imagery taken from within approximately one month before ignition, ending on August 16, 2020, and post-fire imagery taken in October 2020 after the LNU Lightning Complex had concluded. Because the study area crossed multiple Landsat paths, image dates varied slightly between tiles. Surface reflectance Bands 5 and 7 were used because they correspond to near-infrared and shortwave infrared wavelengths, which are commonly used to detect vegetation loss and burned surfaces.</p><p>All raster processing was completed in ArcGIS Pro. The pre-fire and post-fire Landsat tiles were mosaicked separately using the Mosaic To New Raster tool, creating continuous Band 5 and Band 7 surfaces for each time period. The rasters were then clipped to the Hennessey Fire study area using the fire boundary and surrounding analysis extent ROI. Lake polygons were overlaid and removed from the raster layers to prevent water from affecting the burn severity results. The Normalized Burn Ratio was calculated for both the pre-fire and post-fire imagery using Raster Calculator:</p>
+<blockquote>
+<p>NBR = (Band 5 - Band 7) / (Band 5 + Band 7)</p>
+</blockquote>
+<p>A differenced Normalized Burn Ratio was then calculated by subtracting the post-fire NBR from the pre-fire NBR:</p>
+<blockquote>
+<p>dNBR = pre-fire NBR - post-fire NBR</p>
+</blockquote>
+<p>The resulting dNBR raster was classified using standard burn severity thresholds to map areas of unburned land, low severity, moderate severity, and high severity burning (Key &amp; Benson, 2006). This classified raster was used as the final burn severity map for the Hennessey Fire analysis.</p><p>To assess the relationship between burn severity and land cover, the National Land Cover Database (NLCD) 2020 land cover layer was obtained through the ArcGIS Living Atlas and exported to match the extent of the fire perimeter. The NLCD layer was clipped to the Hennessey Fire boundary using the Extract by Mask tool. The Tabulate Area tool was then used to calculate the area of each dNBR burn severity class within each NLCD land cover type, allowing for a quantitative comparison of burn severity distribution across different land cover classes.</p><p>Additionally, fire information data was downloaded from California Department of Forestry and Fire Protection (CAL FIRE) to assess structure damage. Excel was used to create tables and graphs surrounding damage values, structure types, etc.</p>
+<h2>Results and Analysis</h2><p> The two Normalized Burn Ratio (NBR) maps presented in Figure 1 provide a direct remote sensing assessment of vegetation condition before and after the Hennessey Fire. The color scale applied here ranges from -0.5 to 0.5, with lighter yellow tones corresponding to higher NBR values (healthy vegetation) and deeper orange and dark brown tones reflecting lower NBR values (burned or stressed vegetation).</p>
+<p><img src="img/report-1.jpg" alt="Two satellite maps comparing vegetation condition before and after the Hennessey Fire" loading="lazy"></p>
+<p class="fig"><em><strong>Figure 1.</strong></em> Pre-fire and post-fire Normalized Burn Ratio (NBR) values of the Hennessey Fire area taken from Landsat imagery in August and October 2020 respectively. The comparison shows the emergence of the burn scar within the fire perimeter.</p>
+<p>The left hand side presents the pre-fire NBR surface for early August 2020, up to days before lightning ignited the LNU Lightning Complex. The map shows a broadly orange landscape across the inner Lake Berryessa corridor and surrounding hill country of Napa, Lake, and Solano Counties, reflecting the low pre-fire NBR values characteristic of late-summer drought stress. By mid-August, California’s climate had driven vegetation into a significant moisture deficit. This landscape-wide depression of pre-fire NBR is consistent with the conditions documented by Pascolini-Campbell et al. (2022), who found that pre-fire vegetation water stress (a close correlate of NBR depression), was the main predictor of subsequent burn severity across Southern California Mountain fires. The absence of high NBR values anywhere in the study area in early August indicates that the landscape was a prime target for ignition, with little green vegetation remaining to resist fire spread.</p><p>The right hand captures the post-fire NBR surface following the Hennessey Fire’s passage through the region. The most striking feature is the prominent dark brown corridor running north–south through the center of the image, flanking both sides of Lake Berryessa and extending across the Vaca Mountains toward Vacaville and Solano County. This zone of sharply reduced NBR represents the core burn scar of the Hennessey Fire, where high-intensity combustion consumed surface and canopy fuels across approximately 192,000 acres.</p><p>The dNBR map (Fig. 3) shows the burn severity across the Hennessey Fire area using pre- and post-fire Landsat imagery. The map shows a range of burn severity classes (Key &amp; Benson, 2006) from enhanced regrowth to moderate-high severity. Overall, the fire showed a mix of burned and unburned areas throughout the fire perimeter. There is a clear distinction of higher values associated with the fire perimeter area.</p>
+<p><img src="img/report-2.jpg" alt="Burn severity map of the Hennessey Fire" loading="lazy"></p>
+<p class="fig"><em><strong>Figure 2.</strong></em> Difference in Normalized Burn Ratio (dNBR) values classified (C.H. Key and N.C. Benson, 2006).</p>
+<p>Analyzing the values at just the perimeter boundaries showed that the largest class was unburned at 723,144 acres, which makes sense given that large wildfires often burn unevenly and leave patches of unburned vegetation. Of the burned areas, moderate-low severity was the most common at 111,500 acres, followed by low severity at 73,280 acres and moderate-high severity at 41,191 acres. Enhanced regrowth was very minimal at only 14.9 acres. The total burned area resulted in approximately 225,971 acres.</p><p>The fact that moderate-low severity was the dominant burn class suggests that while the fire did cause significant damage, it was not uniformly high severity across the landscape. No pixels exceeded the highest dNBR threshold of 0.66, meaning the fire did not reach extreme burn severity levels in this area. dNBR values can vary substantially depending on the timing of satellite image acquisition, meaning that if the pre- and post-fire images were captured at different points in the growing season, some spectral change may reflect vegetation phenology rather than fire damage, potentially suppressing the highest dNBR values. Additionally, extreme high-severity burning typically only occurs when heat, fuel aridity, and extreme winds all coincide, which were likely not uniformly present across the entire Hennessey Fire area throughout its burn period.</p>
+<p class="fig"><em><strong>Table 1.</strong></em> Burn severity class distribution for the Hennessey Fire (2020), derived from dNBR analysis of Landsat imagery.</p>
+<div class="scroll"><table>
+
+<tbody>
+<tr class="odd">
+<td><strong>Burn Severity Class</strong></td>
+<td><strong>Area (acres)</strong></td>
+</tr>
+<tr class="even">
+<td>Enhanced Regrowth</td>
+<td>14.9</td>
+</tr>
+<tr class="odd">
+<td>Unburned</td>
+<td>723,144</td>
+</tr>
+<tr class="even">
+<td>Low Severity</td>
+<td>73,280</td>
+</tr>
+<tr class="odd">
+<td>Moderate-Low Severity</td>
+<td>111,500</td>
+</tr>
+<tr class="even">
+<td>Moderate-High Severity</td>
+<td>41,191</td>
+</tr>
+<tr class="odd">
+<td><strong>Total Burned</strong></td>
+<td><strong>225,971</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Note: Area calculated from 30 m Landsat imagery clipped to the Hennessey Fire perimeter.</p>
+<p>The NLCD 2020 land cover map (Fig. 3) shows the distribution of land cover types within the Hennessey Fire perimeter. The fire burned across a diverse landscape, with grassland/herbaceous and shrub/scrub making up the majority of the area, followed by smaller amounts of evergreen forest, mixed forest, and developed land.</p>
+<p><img src="img/report-3.jpg" alt="Land cover map inside the Hennessey Fire perimeter" loading="lazy"> <em><strong>F Figure 3.</strong></em> National Land Cover Data (2020) clipped to the Hennessey Fire perimeter.</p>
+<p>Grassland/herbaceous was by far the most extensively burned land cover class, with approximately 150,408 acres affected across all severity classes (Tab. 2). Of this, the largest portion fell in the moderate-low severity class at 83,378 acres, followed by low severity at 51,138 acres and moderate-high severity at 15,892 acres (Tab. 2). This pattern is consistent with research showing that grasslands in California tend to burn at low to moderate severity more frequently than other vegetation types, as grasses are highly flammable but also consumed quickly, limiting sustained heat buildup (Crockett &amp; Westerling, 2018; Keeley &amp; Zedler, 2009). Shrub/scrub was the second most burned class at 70,330 total acres, and had a more even distribution across severity classes, with 25,107 acres in moderate-high severity alone (Tab. 2). The higher proportion of moderate-high severity in shrub/scrub compared to grassland is consistent with the greater fuel density and continuity typically associated with shrubland vegetation, which can sustain higher-intensity burning (Keeley &amp; Davis, 2007).</p><p>Evergreen and mixed forest together accounted for about 2,436 acres of burned area, with the majority falling in the low severity class (Tab. 2). This suggests that forested areas within the fire perimeter were somewhat more resistant to high severity burning, which could reflect higher canopy moisture or the patchy nature of fire spread through denser vegetation (Stephens et al., 2007). Developed land cover classes accounted for a combined 1,986 acres of burned area, most of which fell in the low to moderate-low severity range, which is expected given the reduced and fragmented fuel loads in developed areas (Tab. 2).</p>
+<p class="fig"><em><strong>Table 2.</strong></em> Burned area (acres) by NLCD 2020 land cover class and dNBR burn severity class within the Hennessey Fire perimeter.</p>
+<div class="scroll"><table>
+
+<tbody>
+<tr class="odd">
+<td><strong>Land Cover Class</strong></td>
+<td><strong>Low Severity</strong></td>
+<td><strong>Moderate-Low</strong></td>
+<td><strong>Moderate-High</strong></td>
+<td><strong>Total Burned</strong></td>
+</tr>
+<tr class="even">
+<td>Open Water</td>
+<td>19</td>
+<td>8</td>
+<td>0</td>
+<td>27</td>
+</tr>
+<tr class="odd">
+<td>Developed, Open Space</td>
+<td>674</td>
+<td>571</td>
+<td>133</td>
+<td>1,378</td>
+</tr>
+<tr class="even">
+<td>Developed, Low Intensity</td>
+<td>317</td>
+<td>250</td>
+<td>20</td>
+<td>587</td>
+</tr>
+<tr class="odd">
+<td>Developed, Med/High Intensity</td>
+<td>18</td>
+<td>3</td>
+<td>0</td>
+<td>21</td>
+</tr>
+<tr class="even">
+<td>Barren Land</td>
+<td>2</td>
+<td>5</td>
+<td>0</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>Deciduous Forest</td>
+<td>77</td>
+<td>50</td>
+<td>17</td>
+<td>144</td>
+</tr>
+<tr class="even">
+<td>Evergreen Forest</td>
+<td>1,474</td>
+<td>323</td>
+<td>9</td>
+<td>1,806</td>
+</tr>
+<tr class="odd">
+<td>Mixed Forest</td>
+<td>510</td>
+<td>120</td>
+<td>0</td>
+<td>630</td>
+</tr>
+<tr class="even">
+<td>Shrub/Scrub</td>
+<td>18,742</td>
+<td>26,481</td>
+<td>25,107</td>
+<td>70,330</td>
+</tr>
+<tr class="odd">
+<td>Grassland/Herbaceous</td>
+<td>51,138</td>
+<td>83,378</td>
+<td>15,892</td>
+<td>150,408</td>
+</tr>
+<tr class="even">
+<td>Pasture/Hay</td>
+<td>11</td>
+<td>9</td>
+<td>0</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>Cultivated Crops</td>
+<td>27</td>
+<td>63</td>
+<td>0</td>
+<td>90</td>
+</tr>
+<tr class="even">
+<td>Woody Wetlands</td>
+<td>90</td>
+<td>106</td>
+<td>12</td>
+<td>208</td>
+</tr>
+<tr class="odd">
+<td>Herbaceous Wetlands</td>
+<td>42</td>
+<td>130</td>
+<td>11</td>
+<td>183</td>
+</tr>
+<tr class="even">
+<td>Total</td>
+<td>73,141</td>
+<td>111,497</td>
+<td>41,201</td>
+<td>225,839</td>
+</tr>
+</tbody>
+</table></div>
+<p>Note: Area derived from Tabulate Area analysis of classified dNBR and NLCD 2020 land cover clipped to the Hennessey Fire perimeter.</p>
+<p>Beyond the ecological impacts of the Hennessey Fire, the fire also caused substantial damage to structures and private property across the burn area. It is important to analyze the direct impacts experienced by residents and property owners within and around the fire perimeter, providing a more complete picture of the burned consequences across both the natural and built environment.</p><p>The weighted kernel density analysis shows that structural damage from the Hennessey Fire was spatially uneven, with the highest concentrations occurring in the southeastern portion of the fire perimeter. Structure damage was concentrated mainly in Solano and Napa Counties. The named communities/cities with the most destroyed records were Vacaville, Napa, and Winters with 168 destroyed records. Several additional clusters appear around the southern edge of Lake Berryessa, where damage was concentrated in smaller lakeside and canyon communities. In contrast, much of the northern and central burn area shows relatively low density values, suggesting that structural impacts were not distributed evenly across the fire perimeter. The map indicates that the greatest damage occurred along the wildland urban interface.</p>
+<p><img src="img/report-4.jpg" alt="Map of where structure damage was concentrated" loading="lazy"></p>
+<p class="fig"><em><strong>Figure 4.</strong></em> Kernel Density map detailing damage concentrated areas, weighted by damage categories.</p>
+<p>The most recorded structure damage from the Hennessey Fire was severe (Tab.3). Out of 1,406 noted damaged or inaccessible structures, 1,193 were classified as destroyed, or 84.9% of the total (Tab.3). This means that once a structure was damaged, it was much more likely to be a total loss than to have only minor or moderate damage. The destroyed category also accounted for the largest share of assessed improved value, totaling about $385.1 million out of the $466.6 million recorded. Figure 4 adds more detail by showing that destruction varied by structure type. Mobile and motor homes made up the largest destroyed share at 45%, followed by utility or miscellaneous structures at 30% and single-family residences at 25%. The high share of mobile and motor home destruction is especially concerning because residents of these housing types are often already more economically vulnerable and may face greater barriers to evacuation and rebuilding after a wildfire. The large number of destroyed structures points to long-term impacts beyond immediate property loss, including displacement, cleanup costs, rebuilding challenges, insurance gaps, and pressure on rural housing recovery. Even years later, the community is feeling effects with only a fraction of those structures ever having been rebuilt (Eberling, 2024).</p>
+<p class="fig"><em><strong>Table 3.</strong></em> Structure damage assessment for the Hennessey Fire (2020), excluding structures with no recorded damage (n = 2,837). Percentages reflect the proportion of all damaged or destroyed structures.</p>
+<div class="scroll"><table>
+
+<tbody>
+<tr class="odd">
+<td><strong>Damage Category</strong></td>
+<td><strong>Count</strong></td>
+<td><strong>% of Damaged</strong></td>
+<td><strong>Assessed Improved Value</strong></td>
+</tr>
+<tr class="even">
+<td>Affected (&gt;0–10%)</td>
+<td>154</td>
+<td>11.0%</td>
+<td>$61,928,236</td>
+</tr>
+<tr class="odd">
+<td>Minor (10–25%)</td>
+<td>32</td>
+<td>2.3%</td>
+<td>$8,900,397</td>
+</tr>
+<tr class="even">
+<td>Major (25–50%)</td>
+<td>21</td>
+<td>1.5%</td>
+<td>$8,708,000</td>
+</tr>
+<tr class="odd">
+<td>Destroyed (&gt;50%)</td>
+<td>1,193</td>
+<td>84.9%</td>
+<td>$385,118,943</td>
+</tr>
+<tr class="even">
+<td>Inaccessible</td>
+<td>6</td>
+<td>0.4%</td>
+<td>$1,902,527</td>
+</tr>
+<tr class="odd">
+<td>Total</td>
+<td>1,406</td>
+<td>100%</td>
+<td>$466,558,103</td>
+</tr>
+</tbody>
+</table></div>
+<p>Note: Assessed improved value reflects pre-fire property valuations. Inaccessible records were structures that could not be evaluated at the time of assessment.</p>
+<p><img src="img/report-5.jpg" alt="Chart of destroyed structures by type" loading="lazy"></p>
+<p class="fig"><em><strong>Figure 5.</strong></em> Percent of destroyed structures by structure type, based on CAL FIRE structure damage assessment data for the Hennessey Fire.</p>
+<p>It is also worth noting that although the Hennessey Fire destroyed a lot of structures, relatively little land within the fire perimeter was classified as developed by NLCD. This is largely because many of the homes that burned were located at the WUI, within bounds or directly adjacent to grassland and shrubland vegetation, and would therefore be captured under those land cover classes rather than as developed land. This highlights a larger issue with WUI fire risk, where residential structures are often situated within highly flammable vegetation with little buffer, making them vulnerable even when the surrounding landscape does not appear heavily developed (Radeloff et al., 2018).</p>
+<h2>Conclusions &amp; Recommendations</h2><p> The Hennessey Fire demonstrates how a single wildfire can produce both uneven ecological effects and severe community impacts. This analysis has several limitations. First, the burn severity results depend on the timing and quality of the Landsat imagery. Because the pre- and post-fire scenes were taken on different dates and across multiple Landsat paths, some variation in NBR and dNBR may reflect seasonal vegetation change rather than fire effects alone. Second, the 30-meter resolution of Landsat is useful for landscape-scale analysis, but it cannot capture fine-scale burn patterns around individual structures, roads, or small vegetation patches. Third, NLCD land cover categories are broad and may represent scattered development in the wildland-urban interface. Finally, the structure damage data show what was damaged or destroyed, but they do not fully explain why some structures survived while others did not. Future research could improve this analysis by adding slope, aspect, wind conditions, housing data, road access, and socioeconomic variables. A follow up study could also compare Hennessey to other fires in the LNU Lightning Complex or examine post-fire rebuilding patterns to better understand long-term recovery and uneven vulnerability after wildfire.</p>
+<h2>Works Cited &amp; Data References</h2>
+<p>Abatzoglou, J. T., &amp; Williams, A. P. (2016). Impact of anthropogenic climate change on wildfire across western US forests. Proceedings of the National Academy of Sciences, 113(42), 11770–11775. <a href="https://doi.org/10.1073/pnas.1607171113">https://doi.org/10.1073/pnas.1607171113</a></p>
+<p>California Department of Forestry and Fire Protection. (2020). Hennessey Fire incident information. CAL FIRE. <a href="https://www.fire.ca.gov/">https://www.fire.ca.gov/</a></p>
+<p>California Department of Forestry and Fire Protection. (2020). California fire perimeters [Data set]. CAL FIRE. <a href="https://www.fire.ca.gov/">https://www.fire.ca.gov/</a></p>
+<p>Crockett, J. L., &amp; Westerling, A. L. (2018). Greater temperature and precipitation extremes intensify western U.S. droughts, wildfire severity, and Sierra Nevada tree mortality. Journal of Climate, 31(1), 341–354. <a href="https://doi.org/10.1175/JCLI-D-17-0254.1">https://doi.org/10.1175/JCLI-D-17-0254.1</a></p>
+<p>Eberling, B. (2024). Napa County's wildfire home rebuilding effort moves slowly. Napa Valley Register. <a href="https://napavalleyregister.com/eagle/news/napa-wildfires-home-rebuilds-board-of-supervisors-fire-atlas-tubbs-nuns-glass-eberling/article_6f87fb24-4855-11ef-912b-53c7616f6ac7.html?srsltid=AfmBOoqhBYyO4N_BiY44kGuY-BlMbpdU4YXV15Vm_yaUir7Z8ELY7CLD">https://napavalleyregister.com/eagle/news/napa-wildfires-home-rebuilds-board-of-supervisors-fire-atlas-tubbs-nuns-glass-eberling/article_6f87fb24-4855-11ef-912b-53c7616f6ac7.html?srsltid=AfmBOoqhBYyO4N_BiY44kGuY-BlMbpdU4YXV15Vm_yaUir7Z8ELY7CLD</a></p>
+<p>Key, C. H., &amp; Benson, N. C. (2006). Landscape assessment: Ground measure of severity, the Composite Burn Index, and remote sensing of severity, the Normalized Burn Ratio. In D. C. Lutes, R. E. Keane, J. F. Caratti, C. H. Key, N. C. Benson, S. Sutherland, &amp; L. J. Gangi (Eds.), FIREMON: Fire effects monitoring and inventory system (General Technical Report RMRS-GTR-164-CD). U.S. Department of Agriculture, Forest Service, Rocky Mountain Research Station.</p>
+<p>Keeley, J. E., &amp; Davis, F. W. (2007). Chaparral. In M. G. Barbour, T. Keeler-Wolf, &amp; A. A. Schoenherr (Eds.), Terrestrial vegetation of California (3rd ed., pp. 339–366). University of California Press.</p>
+<p>Keeley, J. E., &amp; Syphard, A. D. (2019). Twenty-first century California, USA, wildfires: Fuel-dominated vs. wind-dominated fires. Fire Ecology, 15, Article 24. <a href="https://doi.org/10.1186/s42408-019-0041-0">https://doi.org/10.1186/s42408-019-0041-0</a></p>
+<p>Keeley, J. E., &amp; Zedler, P. H. (2009). Large, high-intensity fire events in southern California shrublands: Debunking the fine-grain age patch model. Ecological Applications, 19(1), 69–94. <a href="https://doi.org/10.1890/08-0281.1">https://doi.org/10.1890/08-0281.1</a></p>
+<p>Multi-Resolution Land Characteristics Consortium. (2020). National Land Cover Database 2020 land cover [Data set]. U.S. Geological Survey. <a href="https://www.mrlc.gov/">https://www.mrlc.gov/</a></p>
+<p>Pascolini-Campbell, M., Reager, J. T., Chandanpurkar, H. A., &amp; Rodell, M. (2022). A 10 per cent increase in global land evapotranspiration from 2003 to 2019. Nature, 593, 543–547. <a href="https://doi.org/10.1038/s41586-021-03503-5">https://doi.org/10.1038/s41586-021-03503-5</a></p>
+<p>Radeloff, V. C., Helmers, D. P., Kramer, H. A., Mockrin, M. H., Alexandre, P. M., Bar-Massada, A., Butsic, V., Hawbaker, T. J., Martinuzzi, S., Syphard, A. D., &amp; Stewart, S. I. (2018). Rapid growth of the US wildland-urban interface raises wildfire risk. Proceedings of the National Academy of Sciences, 115(13), 3314–3319. <a href="https://doi.org/10.1073/pnas.1718850115">https://doi.org/10.1073/pnas.1718850115</a></p>
+<p>Stephens, S. L., Fry, D. L., &amp; Franco-Vizcaíno, E. (2007). Wildfire and spatial patterns in forests in northwestern Mexico: The United States wishes it had similar fire problems. Ecology and Society, 13(2), Article 10. <a href="https://doi.org/10.5751/ES-02380-130210">https://doi.org/10.5751/ES-02380-130210</a></p>
+<p>U.S. Geological Survey. (2020). Landsat 8 Collection 2 Level-2 science products [Data set]. USGS EarthExplorer. <a href="https://earthexplorer.usgs.gov/">https://earthexplorer.usgs.gov/</a></p>
+<p>Williams, A. P., Abatzoglou, J. T., Gershunov, A., Guzman-Morales, J., Bishop, D. A., Balch, J. K., &amp; Lettenmaier, D. P. (2019). Observed impacts of anthropogenic climate change on wildfire in California. Earth’s Future, 7(8), 892–910. <a href="https://doi.org/10.1029/2019EF001210">https://doi.org/10.1029/2019EF001210</a></p>
+
+</main></body></html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nicole Liddicoat | City planning and GIS portfolio</title>
+<meta name="description" content="Portfolio of Nicole Liddicoat, Master of City Planning student at the University of Pennsylvania: land use, environmental and transportation planning, GIS, and field research.">
+<meta property="og:title" content="Nicole Liddicoat | City planning and GIS portfolio">
+<meta property="og:description" content="Land use, environmental and transportation planning, GIS, and field research.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nliddico.github.io/">
+<meta property="og:image" content="https://nliddico.github.io/img/cedar-park.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23a80000'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='800' font-size='16' fill='%23fff' text-anchor='middle'%3ENL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1e1e);--ink:light-dark(#1d2020,#f1f0e8);--soft:light-dark(#545a59,#b9bbb2);--line:light-dark(#d9dad3,#3d4140);--red:light-dark(#a80000,#ff8a6e);--sand:light-dark(#f7f6d6,#2b2d25);--char:#2c2f2f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Overpass,"Highway Gothic",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}h2{font-size:clamp(32px,4.4vw,46px);line-height:1.05;font-weight:800;text-wrap:balance}h3{font-size:clamp(24px,2.6vw,31px);line-height:1.12;font-weight:800;text-wrap:balance}
+p{max-width:66ch}a{color:inherit;text-underline-offset:3px}img{display:block;max-width:100%;height:auto}
+.band{padding:clamp(48px,6vw,88px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.meta{color:var(--soft);font-size:15px}
+.open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:#333636;color:#fff;overflow:hidden}
+.hero nav{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:0 24px;padding:14px max(5vw,16px)}
+.hero nav a{color:#fff;text-decoration:none;font-weight:600;line-height:44px}.hero nav a:hover{text-decoration:underline}
+.hero .pic{position:absolute;inset:0 0 0 auto;width:62%;height:100%;object-fit:cover;object-position:48% 52%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.hero .say{position:relative;z-index:1;max-width:calc(1240px + 10vw);margin:auto;padding:clamp(56px,11vw,150px) max(5vw,16px) clamp(56px,8vw,110px)}
+.hero h1{font-size:clamp(40px,5.4vw,64px);line-height:1;font-weight:800;max-width:9ch}
+.hero .say p{font-size:clamp(18px,1.7vw,21px);max-width:32ch;margin-top:20px}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.go a{display:inline-flex;align-items:center;min-height:46px;padding:4px 20px 0;font-weight:800;text-decoration:none;background:#ffffcc;color:#1d2020}.go a+a{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.hero .cap{position:absolute;right:max(3vw,16px);bottom:14px;z-index:2;font-size:14px;max-width:none;background:#1d2020d9;padding:6px 10px 3px}
+@media(max-width:760px){.hero nav{gap:0 16px;font-size:16px}.hero .pic{position:static;width:100%;height:auto;aspect-ratio:1.15;-webkit-mask-image:none;mask-image:none}.hero .say{padding-block:28px 32px}.hero .cap{position:static;display:block;background:none;padding:8px max(5vw,16px) 16px}.hero h1{max-width:none}.hero .say p{max-width:40ch}}
+</style>
+<header class="hero">
+  <nav aria-label="Main"><a href="#projects">Projects</a><a href="#street">Transportation</a><a href="#field">Field research</a><a href="#maps">Maps</a><a href="#design">Posters</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav>
+  <img class="pic" src="img/fire.jpg" alt="Satellite burn severity map of the 2020 Hennessey Fire around Lake Berryessa, with the hardest-burned areas in dark red">
+  <div class="say">
+    <h1>Nicole Liddicoat</h1>
+    <p>Master of City Planning student at the University of Pennsylvania, focused on land use, environmental, and transportation planning.</p>
+    <div class="go"><a href="#projects">See my projects</a><a href="#about">About me</a></div>
+  </div>
+  <p class="cap">Burn severity of the 2020 Hennessey Fire. The darkest red burned hardest.</p>
+</header>
+
+<main>
+<style>
+.proj{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,60px);align-items:center;margin-top:clamp(48px,7vw,96px)}
+.proj:nth-of-type(even)>figure{order:2}.proj:nth-of-type(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.proj p{margin-top:14px}.proj .meta{margin-top:8px}
+.note{padding:14px 18px 12px;background:var(--sand);font-size:16px;line-height:1.45}.note b{display:block}
+.num{display:flex;flex-wrap:wrap;gap:14px 30px;margin-top:20px}.num div{max-width:170px}.num dt{white-space:nowrap;font-size:30px;font-weight:800;line-height:1;color:var(--red)}.num dd{font-size:15px;line-height:1.35;color:var(--soft);margin-top:4px}
+.chart{margin-top:22px}.chart figcaption{font-weight:800;line-height:1.3}.chart svg{display:block;width:100%;height:auto;margin-top:8px}.chart text{font:600 14px Overpass,Arial,sans-serif;fill:var(--ink)}
+.chart .ax{stroke:var(--soft);stroke-width:1}.chart .lim{stroke:var(--red);stroke-width:2}.chart polyline,.chart .d{fill:none;stroke-width:3.5}.chart .n{stroke:#d0672f}.chart .p{stroke:#3d8fd0}.chart .d{stroke-dasharray:3 5;stroke-width:2.5}.chart .tn{fill:light-dark(#a84a17,#f0935f)}.chart .tp{fill:light-dark(#1f669e,#7dbbec)}
+.bars,.span{margin-top:8px;font-size:15px}.bars>div,.span>div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;align-items:center;margin-top:7px;line-height:1.25}.bars b{display:flex;align-items:center;gap:8px}.bars i{display:block;height:24px}
+.span b{position:relative;height:24px;margin-right:92px;background:linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}.span i{position:absolute;top:5px;height:14px;background:var(--red)}.span em{position:absolute;top:3px;padding-left:8px;font-style:normal;white-space:nowrap}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.act button{min-height:46px;padding:4px 20px 0;border:0;background:#a80000;color:#fff;font:800 16px Overpass,Arial,sans-serif;cursor:pointer}.act button+button{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.act button:disabled{opacity:.6}
+.frame{background:#fff}.frame img{width:100%;border:1px solid var(--line)}.tall img{max-height:620px;object-fit:cover;object-position:50% 100%}
+.mr{margin-top:clamp(56px,7vw,96px)}.rep{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,64px);margin-top:12px}.rep li{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:20px 0;border-top:1px solid var(--line)}.rep h4{margin:0;font-size:19px;line-height:1.25}.rep p{margin-top:6px;line-height:1.4}.rep button{flex:none;min-height:44px;padding:4px 16px 0;border:0;background:none;box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink);font:800 15px Overpass,Arial,sans-serif;cursor:pointer}
+@media(max-width:820px){.rep{grid-template-columns:minmax(0,1fr)}.proj,.proj:nth-of-type(even){grid-template-columns:minmax(0,1fr);gap:20px}.proj:nth-of-type(even)>figure{order:0}}
+@media(max-width:480px){.bars>div,.span>div{grid-template-columns:104px minmax(0,1fr)}}
+</style>
+<section class="band" id="projects"><div class="in">
+  <h2>Projects</h2>
+
+  <article class="proj">
+    <figure><button class="open frame" aria-label="Enlarge map"><img src="img/cedar-park.jpg" alt="Illustrated map of Cedar Park in West Philadelphia. Shops and restaurants in red line Baltimore Avenue, with schools and health in blue, places of worship in purple, parks in green, trolley lines in yellow, with parks, the hospital, the Baltimore Avenue shops and 49th Street Station labeled"></button></figure>
+    <div><h3>Cedar Park: neighborhood change in West Philadelphia</h3>
+      <p class="meta">University of Pennsylvania, fall 2026. With Andrew Broaddus, El’ad Nichols-Kaufman, and Yingxuan Liu.</p>
+      <p>Cedar Park grew modestly from 2014 to 2024, but its residents and housing costs changed substantially. I analyzed the demographic shift and projected the 2030 population. Our team proposed six strategies to help longtime residents stay.</p>
+      <dl class="num"><div><dt>+7%</dt><dd>population</dd></div><div><dt>+31%</dt><dd>median rent, after inflation</dd></div><div><dt>15% to 27%</dt><dd>senior poverty rate</dd></div></dl><figure class="chart"><figcaption>Adults with a bachelor’s degree, 2014 to 2024</figcaption><div class="span" role="img" aria-label="Tract 73 rose from 5 to 55 percent, tract 80 from 24 to 45, tract 79 from 62 to 66, tract 78 from 63 to 65"><div><span>Tract 73</span><b><i style="left:5.4%;width:49.4%"></i><em style="left:54.8%">5% to 55%</em></b></div><div><span>Tract 80</span><b><i style="left:24%;width:21%"></i><em style="left:45%">24% to 45%</em></b></div><div><span>Tract 79</span><b><i style="left:62%;width:4%"></i><em style="left:66%">62% to 66%</em></b></div><div><span>Tract 78</span><b><i style="left:63%;width:2%"></i><em style="left:65%">63% to 65%</em></b></div></div></figure>
+      <p class="meta">Census and ACS data, R, Excel</p><div class="act"><button data-doc="cedar" data-n="21">View report</button><button data-doc="jobs" data-n="18">View employment report</button></div></div>
+  </article>
+
+  <article class="proj">
+    <figure><button class="open frame tall" aria-label="Enlarge map"><img src="img/damage.jpg" alt="Kernel density map of structure damage inside the Hennessey Fire boundary, densest near Lake Berryessa and Vacaville"></button></figure>
+    <div><h3>After the Burn: the 2020 Hennessey Fire</h3>
+      <p class="meta">Villanova University, spring 2026</p>
+      <p>Using Landsat 8 images from before and after the fire, I measured burn severity across the landscape and mapped where buildings were lost. Of the 1,406 damaged structures on record, 1,193 were destroyed.</p><p class="note"><b>Presented at Penn GIS Day</b>I shared this project, with updates, at the University of Pennsylvania on November 17, 2026. <a href="https://guides.library.upenn.edu/GIS/gisday">See the 2026 event and program</a></p>
+      <figure class="chart"><figcaption>Acres burned, by severity</figcaption><div class="bars" role="img" aria-label="Low severity 73,280 acres, moderate-low 111,500, moderate-high 41,191"><div><span>Low</span><b><i style="width:53.9%;background:#e2dc8a"></i>73,280</b></div><div><span>Moderate-low</span><b><i style="width:82.0%;background:#d98f69"></i>111,500</b></div><div><span>Moderate-high</span><b><i style="width:30.3%;background:#a80000"></i>41,191</b></div></div></figure>
+      <p class="meta">Landsat 8, land cover and CAL FIRE data, ArcGIS Pro</p><div class="act"><button id="read">View report</button></div></div>
+  </article>
+
+  <article class="proj">
+    <figure><button class="open frame" aria-label="Enlarge map"><img src="img/water.jpg" alt="Map of the Perkiomen Creek and Neshaminy Creek watersheds with their stream networks and gages"></button></figure>
+    <div><h3>Road salt and water quality in two Pennsylvania watersheds</h3>
+      <p class="meta">Villanova University, spring 2026</p>
+      <p>I delineated the Perkiomen and Neshaminy Creek watersheds from elevation data, then compared the growth of paved surfaces from 2001 to 2021 with chloride levels in the water. Both creeks have grown steadily saltier as the suburbs around them developed.</p>
+      <figure class="chart"><figcaption>Chloride in stream water, milligrams per liter</figcaption>
+<svg viewBox="0 0 400 226" role="img" aria-label="Line chart. Chloride rose from 56 to 126 milligrams per liter in Neshaminy Creek and from 59 to 112 in Perkiomen Creek between 2001 and 2025. If the trend continues, they reach the federal limit of 230 in about 2071 and 2095.">
+<line x1="8" x2="392" y1="196" y2="196" class="ax"/><line x1="8" x2="392" y1="30.4" y2="30.4" class="lim"/><text x="8" y="23.4">EPA limit for aquatic life, 230</text>
+<polyline points="8.0,155.9 11.9,154.5 15.8,153.8 19.6,151.7 23.5,150.1 27.4,148.5 31.2,147.3 35.1,145.5 39.0,143.3 42.9,140.8 46.8,136.7 50.6,132.9 54.5,129.2 58.4,126.7 62.2,125.7 66.1,124.0 70.0,122.8 73.9,121.6 77.8,120.6 81.6,119.4 85.5,116.9 89.4,115.1 93.2,110.2 97.1,110.5 101.0,105.0" class="n"/><polyline points="8.0,153.7 11.9,153.1 15.8,152.7 19.6,152.2 23.5,151.3 27.4,150.4 31.2,149.7 35.1,148.5 39.0,147.3 42.9,145.5 46.8,141.9 50.6,139.0 54.5,136.9 58.4,135.7 62.2,134.5 66.1,132.9 70.0,131.1 73.9,129.2 77.8,127.4 81.6,126.2 85.5,124.3 89.4,120.7 93.2,121.8 97.1,118.0 101.0,115.4" class="p"/>
+<line x1="101.0" y1="105.0" x2="279.2" y2="30.4" class="n d"/><line x1="101.0" y1="115.4" x2="372.2" y2="30.4" class="p d"/>
+<text x="98" y="56" class="tn">Neshaminy</text><text x="206" y="130" class="tp">Perkiomen</text>
+<text x="8" y="216">2001</text><text x="101" y="216" text-anchor="middle">2025</text><text x="279" y="216" text-anchor="middle">2071</text><text x="372" y="216" text-anchor="middle">2095</text></svg>
+<p class="meta">Solid lines are measured. Dashed lines continue each creek’s average yearly increase.</p></figure>
+      <p class="meta">USGS stream gages, elevation and land cover data, ArcGIS Pro</p><div class="act"><button data-doc="watershed" data-n="13">View report</button></div></div>
+  </article>
+
+  <article class="proj">
+    <figure><button class="open frame tall" aria-label="Enlarge map"><img src="img/surge.jpg" alt="Map of the Delaware Bay showing developed land in red and wetlands in blue that would flood in a storm surge of 4 feet or more"></button></figure>
+    <div><h3>Hurricane risk and the Delaware Bay</h3>
+      <p class="meta">Villanova University, spring 2026</p>
+      <p>This study examined hurricane risk at three scales: landfalls by county since 1950, storm surge on the Delaware Bay, and shoreline change on Brigantine Island. In the bay, wetlands that buffer communities from flooding are the land most exposed to surge.</p>
+      <figure class="chart"><figcaption>Land exposed to storm surge, square kilometers</figcaption><div class="bars" role="img" aria-label="Wetland 1,269 at 4 feet or more and 1,082 at 10 feet or more. Developed land 423 and 227"><div><span>Wetland, 4 ft or more</span><b><i style="width:82.0%;background:#3b7fb0"></i>1,269</b></div><div><span>Wetland, 10 ft or more</span><b><i style="width:69.9%;background:#3b7fb0"></i>1,082</b></div><div><span>Developed, 4 ft or more</span><b><i style="width:27.3%;background:#c4342b"></i>423</b></div><div><span>Developed, 10 ft or more</span><b><i style="width:14.7%;background:#c4342b"></i>227</b></div></div></figure>
+      <p class="meta">NOAA storm surge and hurricane data, land cover data, ArcGIS Pro</p><div class="act"><button data-doc="hurricane" data-n="17">View report</button></div></div>
+  </article>
+
+  <article class="proj">
+    <figure><button class="open frame" aria-label="Enlarge map"><img src="img/superfund.jpg" alt="Map of Los Angeles County census tracts comparing Superfund exposure with fine particle pollution"></button></figure>
+    <div><h3>Toxic Proximity: Superfund sites in Los Angeles County</h3>
+      <p class="meta">Senior project, Villanova University, spring 2026</p>
+      <p>I built an exposure index for census tracts near Superfund sites and compared it with five pollution measures. Fine particle pollution was the most closely related. Income and similar measures showed little direct link, but Hispanic-majority tracts were closest to the sites.</p>
+      <figure class="chart"><figcaption>Average miles to a Superfund site, by majority group in the tract</figcaption><div class="bars" role="img" aria-label="Hispanic 4.5 miles, African American 6.9, white 7.0"><div><span>Hispanic</span><b><i style="width:53.4%;background:#a80000"></i>4.5</b></div><div><span>African American</span><b><i style="width:80.6%;background:#8fa9a5"></i>6.9</b></div><div><span>White</span><b><i style="width:82.0%;background:#8fa9a5"></i>7.0</b></div></div></figure>
+      <p class="meta">CalEnviroScreen and EPA data, ArcGIS Pro</p><div class="act"><button data-doc="toxic" data-n="29">View report</button><button data-img="img/poster-superfund.jpg">View poster</button></div></div>
+  </article>
+
+  <article class="proj">
+    <figure><button class="open frame" aria-label="Enlarge map"><img src="img/lead.jpg" alt="Map of Philadelphia census tracts with predicted childhood lead hotspots in red"></button></figure>
+    <div><h3>Predicting childhood lead risk in Philadelphia</h3>
+      <p class="meta">University of Pennsylvania, fall 2026. Team of four.</p>
+      <p>Our model uses public data to rank neighborhoods by lead risk so the city could act before a child is exposed. We also tested its fairness. Errors were larger in majority-Black neighborhoods, so we recommended additional outreach there.</p>
+      <figure class="chart"><figcaption>Typical prediction error, in points</figcaption><div class="bars" role="img" aria-label="2.57 in majority-Black tracts and 1.32 in others"><div><span>Majority-Black tracts</span><b><i style="width:82.0%;background:#a80000"></i>2.57</b></div><div><span>Other tracts</span><b><i style="width:42.1%;background:#8fa9a5"></i>1.32</b></div></div></figure>
+      <p class="meta">R, linear regression, cross-validation. <a href="https://nliddico.github.io/MUSA-5080-portfolio/">See my R coursework site</a></p></div>
+  </article>
+
+  <h3 class="mr">More reports</h3>
+  <ul class="rep"><li><div><h4>Evaluating Downtown Davis</h4><p>A review of the form-based zoning code in Davis, California, against national standards of practice, with recommendations.</p><p class="meta">University of Pennsylvania, fall 2026</p></div><button data-doc="davis" data-n="19">View report</button></li><li><div><h4>Evaluating Los Angeles zoning</h4><p>A review of the city’s transition from its 1946 zoning code to a new modular code, with recommendations on housing and public access.</p><p class="meta">University of Pennsylvania, fall 2026</p></div><button data-doc="lazoning" data-n="18">View report</button></li><li><div><h4>Shifting tornado risk in the United States</h4><p>How tornado activity has moved since 1950, and the 57 counties where high exposure and high social vulnerability meet.</p><p class="meta">Villanova University, spring 2026</p></div><button data-doc="tornado" data-n="13">View report</button></li><li><div><h4>Projected climate impacts</h4><p>Temperature, precipitation, fire danger, snowpack, and ocean change under two emissions scenarios.</p><p class="meta">Villanova University, spring 2026</p></div><button data-doc="climate" data-n="15">View report</button></li></ul>
+</div></section>
+
+<style>
+#street{background:#23302f;color:#f4f4ee}#street .meta,#street .cap2{color:#c6cfca}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:32px}.two img{width:100%;aspect-ratio:792/612;object-fit:cover;background:#fff}.two h3{margin-top:18px;font-size:23px}.two p{margin-top:8px}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="street"><div class="in">
+  <h2>Transportation</h2>
+  <p style="margin-top:12px">GIS studies of bike and bus access, made in ArcGIS Pro in spring 2025.</p>
+  <div class="two">
+    <div><button class="open" aria-label="Enlarge map"><img src="img/bike.jpg" alt="Map of a proposed bike path through the Richmond and Sunset districts of San Francisco"></button><h3>A connected bike path in San Francisco</h3><p>A proposed route through the Richmond and Sunset that links existing bike parking, with quarter-mile areas around each stop.</p></div>
+    <div><button class="open" aria-label="Enlarge map"><img src="img/bus.jpg" alt="Map of Chattanooga bus stops over poverty, population density, and households without a vehicle"></button><h3>A new bus stop for Chattanooga</h3><p>I compared existing stops with poverty, density, and households without a car, and recommended a new stop in East Ridge.</p></div>
+  </div>
+</div></section>
+
+<style>
+#field{background:light-dark(#e6efec,#22302e)}
+.marsh{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:32px}.marsh p{margin-top:12px}.marsh .meta{margin-top:6px}.marsh svg{display:block;width:100%;max-width:460px;height:auto}.marsh text{font:400 16px Overpass,Arial,sans-serif;fill:var(--ink)}.marsh .b{font-weight:800}.marsh .ld line{stroke:var(--ink);stroke-width:2}.marsh .ld .hot{stroke:#ffb93b;stroke-width:4}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,52px);margin-top:clamp(44px,6vw,76px)}.trio>div{display:flex;flex-direction:column;align-items:flex-start}.trio>div>*{width:100%}.trio h3{font-size:23px}.trio p{margin-top:10px}.trio .meta{margin-top:5px}.trio .act{margin-top:auto;padding-top:20px}.trio .open{margin-top:22px}
+@media(max-width:900px){.marsh,.trio{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="field"><div class="in">
+  <h2>Science and field research</h2>
+  <div class="marsh">
+    <div><h3>Salt marsh change on the Delaware Bay</h3><p class="meta">Global Change Research lab, Villanova University, spring 2026</p>
+      <p>In March 2026, our lab sampled Dennis Creek Salt Marsh in New Jersey. We surveyed vegetation plots with centimeter-accurate GPS and extracted a sediment core from the marsh. Back in the lab, we dated its layers and measured carbon and heavy metals to understand how the marsh has changed and how well it stores carbon.</p>
+      <dl class="num"><div><dt>+67 mm</dt><dd>marsh surface elevation, 2017 to 2026</dd></div><div><dt>117 g</dt><dd>carbon stored per square meter each year</dd></div></dl>
+      <div class="act"><button data-doc="marsh" data-n="5">View report</button></div></div>
+    <svg viewBox="0 0 400 322" role="img" aria-label="Diagram of the 58 centimeter sediment core. The marsh surface in 2026 is at the top. At 33 centimeters is sediment from about 1964, marked by fallout from nuclear weapons testing."><path d="M24 34q-3 -14 -5 -24" stroke="#5f9a4a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M33 34q2 -14 3 -28" stroke="#5f9a4a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M44 34q-2 -14 -3 -30" stroke="#5f9a4a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M55 34q3 -14 5 -26" stroke="#5f9a4a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M66 34q-3 -14 -5 -30" stroke="#5f9a4a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M78 34q2 -14 3 -28" stroke="#5f9a4a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M90 34q-2 -14 -3 -24" stroke="#5f9a4a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M100 34q3 -14 5 -26" stroke="#5f9a4a" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="16" y="34.0" width="92" height="9" fill="rgb(62,46,34)"/><rect x="16" y="43.6" width="92" height="9" fill="rgb(64,48,36)"/><rect x="16" y="53.2" width="92" height="9" fill="rgb(67,51,38)"/><rect x="16" y="62.8" width="92" height="9" fill="rgb(69,53,41)"/><rect x="16" y="72.4" width="92" height="9" fill="rgb(72,56,43)"/><rect x="16" y="82.0" width="92" height="9" fill="rgb(75,58,46)"/><rect x="16" y="91.6" width="92" height="9" fill="rgb(77,61,48)"/><rect x="16" y="101.2" width="92" height="9" fill="rgb(80,63,50)"/><rect x="16" y="110.8" width="92" height="9" fill="rgb(82,66,53)"/><rect x="16" y="120.4" width="92" height="9" fill="rgb(85,68,55)"/><rect x="16" y="130.0" width="92" height="9" fill="rgb(88,71,58)"/><rect x="16" y="139.6" width="92" height="9" fill="rgb(90,73,60)"/><rect x="16" y="149.2" width="92" height="9" fill="rgb(93,76,62)"/><rect x="16" y="158.8" width="92" height="9" fill="rgb(95,78,65)"/><rect x="16" y="168.4" width="92" height="9" fill="rgb(98,81,67)"/><rect x="16" y="178.0" width="92" height="9" fill="rgb(101,83,70)"/><rect x="16" y="187.6" width="92" height="9" fill="rgb(103,86,72)"/><rect x="16" y="197.2" width="92" height="9" fill="rgb(106,88,74)"/><rect x="16" y="206.8" width="92" height="9" fill="rgb(108,91,77)"/><rect x="16" y="216.4" width="92" height="9" fill="rgb(111,93,79)"/><rect x="16" y="226.0" width="92" height="9" fill="rgb(114,96,82)"/><rect x="16" y="235.6" width="92" height="9" fill="rgb(116,98,84)"/><rect x="16" y="245.2" width="92" height="9" fill="rgb(119,101,86)"/><rect x="16" y="254.8" width="92" height="9" fill="rgb(121,103,89)"/><rect x="16" y="264.4" width="92" height="9" fill="rgb(124,106,91)"/><rect x="16" y="274.0" width="92" height="9" fill="rgb(127,108,94)"/><rect x="16" y="283.6" width="92" height="9" fill="rgb(129,111,96)"/><rect x="16" y="293.2" width="92" height="9" fill="rgb(132,113,98)"/><rect x="16" y="302.8" width="92" height="9" fill="rgb(134,116,101)"/><g class="ld"><line x1="114" y1="38" x2="150" y2="38"/><line x1="16" y1="192.4" x2="150" y2="192.4" class="hot"/><line x1="114" y1="310" x2="150" y2="310"/></g>
+<text x="158" y="35" class="b">Marsh surface</text><text x="158" y="54">2026</text><text x="158" y="188.4" class="b">33 cm: about 1964</text><text x="158" y="207.4">Peak fallout from nuclear</text><text x="158" y="225.4">testing dates this layer</text><text x="158" y="306" class="b">58 cm</text><text x="158" y="321">Bottom of the core</text></svg>
+  </div>
+  <div class="trio">
+    <div><h3>Fertilizer and nitrogen pollution</h3><p class="meta">Global Change Research lab, spring 2026</p>
+      <p>We grew plants under five fertilizer treatments and measured greenhouse gases and nitrogen runoff. Fertilizer did not significantly increase growth, but far more nitrogen drained from the soil.</p><figure class="chart"><figcaption>Nitrate in drainage water, micromoles per liter</figcaption><div class="bars" role="img" aria-label="No fertilizer 43, Miracle-Gro low dose 164, Gro-Well high dose 159"><div><span>No fertilizer</span><b><i style="width:21.5%;background:#8fa9a5"></i>43</b></div><div><span>Miracle-Gro, low</span><b><i style="width:82.0%;background:#a80000"></i>164</b></div><div><span>Gro-Well, high</span><b><i style="width:79.5%;background:#a80000"></i>159</b></div></div></figure><div class="act"><button data-doc="nitrogen" data-n="4">View report</button></div></div>
+    <div><h3>Heavy metals in campus soil</h3><p class="meta">Environmental chemistry, spring 2025</p>
+      <p>Our class tested soil from five campus sites for 15 metals. Arsenic at a construction site exceeded the Canadian guideline of 12 parts per million.</p><figure class="chart"><figcaption>Highest arsenic reading at each site, parts per million</figcaption><div class="bars" role="img" aria-label="Construction site 14, near Mendel Hall 7, Campus Green 2"><div><span>Construction site</span><b><i style="width:82.0%;background:#a80000"></i>14</b></div><div><span>Near Mendel Hall</span><b><i style="width:41.0%;background:#8fa9a5"></i>7</b></div><div><span>Campus Green</span><b><i style="width:11.7%;background:#8fa9a5"></i>2</b></div></div></figure><div class="act"><button data-doc="metals" data-n="4">View report</button></div></div>
+    <div><h3>Campus stormwater survey</h3><p class="meta">Geo-Techniques, fall 2024</p>
+      <p>I mapped 24 storm drains and 15 large impermeable surfaces with GPS, then recommended permeable pavement and green roofs.</p><button class="open" aria-label="Enlarge map"><img src="img/stormwater.jpg" alt="Aerial map of Villanova’s West Campus with storm drains, large impermeable surfaces, a rain garden and a stormwater wetland marked"></button><div class="act"><button data-doc="stormwater" data-n="8">View report</button></div></div>
+  </div>
+</div></section>
+
+<style>
+#maps{background:#23302f;color:#f4f4ee}
+.muni{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,4vw,56px);align-items:center;margin:32px 0 56px}.muni img{width:100%}.muni p{margin-top:12px}.muni .cap2{color:#c6cfca;font-size:15px}
+@media(max-width:820px){.muni{grid-template-columns:minmax(0,1fr)}}
+.atlas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 20px;margin-top:32px}.atlas img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:50% 20%;background:#fff}.atlas figcaption{margin-top:10px;font-size:15px;line-height:1.35}
+@media(max-width:900px){.atlas{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.atlas{gap:22px 14px}}
+</style>
+<section class="band" id="maps"><div class="in">
+  <h2>More maps</h2>
+  <div class="muni"><button class="open" aria-label="Enlarge map"><img src="img/muni.jpg" alt="Map of San Francisco’s Muni network at night. Metro lines in bright colors run from downtown to the west and south, over a web of bus routes in pink, orange and yellow"></button>
+    <div><h3>San Francisco in motion</h3><p>Muni’s rail lines, cable cars, and buses on one map. Brighter, thicker lines mark streets shared by more bus routes, which shows where the network depends on a few key corridors.</p><p class="cap2">OpenStreetMap data, December 2026</p></div></div>
+  <p>Climate and environmental maps made in ArcGIS Pro. Select a map to see it larger.</p>
+  <div class="atlas">
+    <figure><button class="open" aria-label="Enlarge map"><img src="img/tornado.jpg" alt="Heat map of United States tornado counts, 1950 to 2024, darkest over Oklahoma and Kansas" loading="lazy"></button><figcaption>Tornadoes across the United States, 1950 to 2024</figcaption></figure>
+    <figure><button class="open" aria-label="Enlarge map"><img src="img/burnratio.jpg" alt="Two satellite maps of the Hennessey Fire area in August and October 2020, with a dark burn scar around Lake Berryessa in the second" loading="lazy"></button><figcaption>Before and after the Hennessey Fire, 2020</figcaption></figure>
+    <figure><button class="open" aria-label="Enlarge map"><img src="img/firedanger.jpg" alt="Map of projected extreme summer fire danger days, highest in the interior West" loading="lazy"></button><figcaption>Projected extreme fire danger days, high emissions</figcaption></figure>
+    <figure><button class="open" aria-label="Enlarge map"><img src="img/aspect.jpg" alt="Brightly colored map of the direction slopes face in the Perkiomen and Neshaminy watersheds" loading="lazy"></button><figcaption>Slope direction in two Pennsylvania watersheds</figcaption></figure>
+    <figure><button class="open" aria-label="Enlarge map"><img src="img/oceanph.jpg" alt="World map of projected ocean acidification with coral reefs and currents" loading="lazy"></button><figcaption>Ocean acidification, coral reefs, and currents</figcaption></figure>
+    <figure><button class="open" aria-label="Enlarge map"><img src="img/precip.jpg" alt="Two maps of projected precipitation change, drier in the Southwest and wetter in the East" loading="lazy"></button><figcaption>Projected change in precipitation, late century</figcaption></figure>
+    <figure><button class="open" aria-label="Enlarge map"><img src="img/tahoe.jpg" alt="Three maps showing shrinking snowpack around Palisades Tahoe under future climate scenarios" loading="lazy"></button><figcaption>Shrinking snowpack at Palisades Tahoe</figcaption></figure>
+    <figure><button class="open" aria-label="Enlarge map"><img src="img/temperature.jpg" alt="Four maps of projected average temperature across the United States" loading="lazy"></button><figcaption>Projected temperatures under two emissions scenarios</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+.wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:32px}.wall figure{grid-column:span 2}.wall .big{grid-column:span 3}
+.wall img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;background:#fff;box-shadow:0 0 0 1px var(--line)}.wall figcaption{margin-top:8px;font-size:15px;line-height:1.4}
+@media(max-width:700px){.wall figure,.wall .big{grid-column:span 3}}@media(max-width:480px){.wall figure,.wall .big{grid-column:span 6}}
+</style>
+<section class="band" id="design"><div class="in">
+  <h2>Research posters</h2>
+  <p style="margin-top:12px">Posters I designed to present my research. Select one to see it larger.</p>
+  <div class="wall">
+    <figure class="big"><button class="open" aria-label="Enlarge poster"><img src="img/poster-superfund.jpg" alt="Toxic Proximity research poster in teal"></button><figcaption>Toxic Proximity, senior project poster, 2026</figcaption></figure>
+    <figure class="big"><button class="open" aria-label="Enlarge poster"><img src="img/poster-burning.jpg" alt="Burning Inequity research poster in orange"></button><figcaption>Burning Inequity, on wildfire risk and poverty in the North Bay, 2025</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+#about{background:var(--sand)}
+.me{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center}.me p{max-width:70ch}.me img{width:100%}.me p{margin-top:16px}.me h2+p{font-size:20px}
+@media(max-width:700px){.me{grid-template-columns:minmax(0,1fr)}.me img{max-width:340px}}
+</style>
+<section class="band" id="about"><div class="in me">
+  <img src="img/nicole.jpg" alt="Nicole Liddicoat, smiling, in a black blazer beside a stone wall">
+  <div><h2>About me</h2>
+    <p>I am a Master of City Planning student at the University of Pennsylvania’s Weitzman School of Design, concentrating in land use and environmental planning, with a strong interest in transportation.</p>
+    <p>Originally from Vacaville, California, I earned my Bachelor of Science in Environmental Science and Political Science from Villanova University, graduating summa cum laude with a minor in Economics. Studying these fields together gave me a lasting interest in how environmental, political, and economic systems shape cities, climate resilience, and the way land is used.</p>
+    <p>At Penn, I work as a Graduate Research Assistant with Professor Tom Daniels and am co-authoring a paper on farmland preservation. As an undergraduate, I spent two summers with Congressman Mike Thompson, first assisting residents and helping organize town halls in Napa, then working on policy as a legislative intern in Washington, DC. I also served as Editor-in-Chief of The Villanovan, Villanova’s student newspaper.</p>
+    <p>I am especially passionate about GIS as a tool for planning and environmental policy. My background also includes field and laboratory research on coastal wetlands and soils. I hope to bring these skills together with my public service experience to help communities plan for a sustainable and equitable future.</p>
+  </div>
+</div></section>
+
+<style>
+.cv{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,5vw,72px);margin-top:32px}.cv h3{font-size:22px;padding-bottom:8px;border-bottom:3px solid var(--red)}
+.cv li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 20px;padding:14px 0;border-bottom:1px solid var(--line)}.cv ul{list-style:none;padding:0}.cv b{display:block;line-height:1.3}.cv li span{font-size:15px;color:var(--soft)}
+.cv .side>*+h3{margin-top:32px}.side li{grid-template-columns:minmax(0,1fr)}
+@media(max-width:820px){.cv{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.cv li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="resume"><div class="in">
+  <h2>Resume</h2>
+  <div class="act"><button data-doc="resume" data-n="2">View resume</button></div>
+  <div class="cv">
+    <div><h3>Experience</h3><ul>
+      <li><span>2026 to now</span><div><b>Graduate Research Assistant, University of Pennsylvania</b>Co-author a paper on the changing goals of U.S. farmland preservation programs.</div></li>
+      <li><span>Fall 2025</span><div><b>Environmental Planning Intern, Chestnut Hill Conservancy</b>Researched climate resilience, preservation, and local policy, and assisted with site visits.</div></li>
+      <li><span>Summer 2025</span><div><b>Legislative Intern, U.S. House of Representatives</b>Supported Congressman Mike Thompson’s legislative staff with policy research, memos, and bill language in Washington, DC.</div></li>
+      <li><span>Summer 2024</span><div><b>Congressional Constituency Intern, U.S. House of Representatives</b>Helped organize town halls and assisted residents with casework in Napa, California.</div></li>
+      <li><span>2023 to 2026</span><div><b>Editor-in-Chief, The Villanovan</b>Led a 17-person staff and 100+ writers with a co-editor, after serving as a staff writer and news editor.</div></li>
+      <li><span>Fall 2023</span><div><b>Policy Research Team Member, National Wildlife Federation</b>Co-authored five briefing papers on earmarks in federal water funding through a Villanova practicum.</div></li>
+      <li><span>2021 to now</span><div><b>Recreation Specialist, City of Vacaville</b>Teach children’s gymnastics in a city recreation program (seasonal).</div></li>
+    </ul></div>
+    <div class="side"><h3>Education</h3><ul>
+      <li><div><b>University of Pennsylvania</b>Master of City Planning<br><span>Expected May 2028</span></div></li>
+      <li><div><b>Villanova University</b>B.S. in Environmental Science and Political Science, minor in Economics<br><span>Summa cum laude, May 2026</span></div></li></ul>
+      <h3>Skills</h3><ul>
+      <li><div><b>GIS</b>ArcGIS Pro, Online, Field Maps, and StoryMaps; Google Earth Engine; Pix4Dmapper</div></li>
+      <li><div><b>Field and lab</b>GPS surveys, vegetation and sediment sampling, soil and water chemistry, drone data collection</div></li>
+      <li><div><b>Data</b>R, Census data, regression, cross-validation, population and job projections, Excel</div></li>
+      <li><div><b>Design and communication</b>Adobe Illustrator and InDesign, community outreach, public speaking, writing</div></li></ul></div>
+  </div>
+</div></section>
+</main>
+
+<style>
+footer{background:var(--char);color:#fff}footer h2{max-width:18ch}footer .go a+a{box-shadow:inset 0 0 0 2px #fff}footer p{margin-top:16px}
+dialog{border:0;padding:0;background:#111;color:#fff;max-width:96vw;max-height:94vh;overflow:auto}dialog::backdrop{background:#000c}dialog img{max-width:94vw;max-height:82vh;width:auto;margin:auto}dialog button{position:sticky;left:0;min-height:44px;padding:4px 18px 0;border:0;background:#ffffcc;color:#1d2020;font:800 16px Overpass,Arial,sans-serif;cursor:pointer}
+#doc{width:min(960px,96vw);height:94vh;overflow:hidden}#doc[open]{display:flex;flex-direction:column}#doc button{align-self:flex-start;flex:none}#doc iframe{flex:1;width:100%;border:0;background:#fff}#pages{flex:1;overflow:auto;background:#fff}#pages img{display:block;width:100%;height:auto;max-width:none;max-height:none;border-bottom:8px solid #ddd}
+</style>
+<footer class="band" id="contact"><div class="in">
+  <h2>Contact</h2>
+  <p>I welcome conversations with professionals in planning, transportation, and GIS.<br>nicoleslidd@gmail.com</p>
+  <div class="go"><a href="mailto:nicoleslidd@gmail.com">Email me</a><a href="https://www.linkedin.com/in/nicole-liddicoat-4496192a9">LinkedIn</a><a href="https://nliddico.github.io/MUSA-5080-portfolio/">R coursework</a></div>
+</div></footer>
+
+<dialog id="big" aria-label="Larger image"><button id="shut">Close</button><img id="bigimg" alt=""></dialog>
+<dialog id="doc" aria-label="Document"><button id="docshut">Close</button><iframe id="frame" title="After the Burn report" hidden></iframe><div id="pages" hidden></div></dialog>
+<script>
+{
+  const d=document.getElementById('big'),g=document.getElementById('bigimg');
+  document.querySelectorAll('.open').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img');g.src=i.src;g.alt=i.alt;d.showModal()}));
+  document.getElementById('shut').addEventListener('click',()=>d.close());
+  d.addEventListener('click',e=>{if(e.target===d)d.close()});
+  const doc=document.getElementById('doc'),fr=document.getElementById('frame'),pg=document.getElementById('pages');
+  const show=(k,n,name)=>{pg.replaceChildren(...Array.from({length:Math.ceil(n/4)},(_,i)=>{const a=i*4+1,z=Math.min(n,a+3),m=new Image(850,1100*(z-a+1));m.loading=i?'lazy':'eager';m.src='reports/'+k+'-'+(i+1)+'.jpg';m.alt=name+', pages '+a+' to '+z+' of '+n;return m}));fr.hidden=true;pg.hidden=false;doc.showModal();pg.scrollTop=0};
+  document.querySelectorAll('[data-doc]').forEach(b=>b.addEventListener('click',()=>{const t=b.closest('li,article,.marsh>div,.trio>div,section')?.querySelector('h4,h3,h2');show(b.dataset.doc,+b.dataset.n,t?t.textContent:'Report')}));
+  document.getElementById('read').addEventListener('click',()=>{if(!fr.getAttribute('src'))fr.src='after-the-burn.html';fr.hidden=false;pg.hidden=true;doc.showModal()});
+  document.querySelectorAll('[data-img]').forEach(b=>b.addEventListener('click',()=>{g.src=b.dataset.img;g.alt='Toxic Proximity research poster';d.showModal()}));
+  document.getElementById('docshut').addEventListener('click',()=>doc.close());
+  doc.addEventListener('click',e=>{if(e.target===doc)doc.close()});
+}
+</script>
+</body>
+</html>
